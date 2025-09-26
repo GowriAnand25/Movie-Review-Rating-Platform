@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Movie Reviews & Ratings</title>
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Movie Reviews 🎬</h1>
+      <p class="subtitle">Add movies, leave ratings & reviews — saved in your browser.</p>
+    </header>
+
+    <section class="card" id="add-movie">
+      <h2>Add Movie</h2>
+      <form id="movie-form">
+        <div class="form-row">
+          <input id="movie-title" placeholder="Movie title" required />
+          <input id="movie-year" placeholder="Year (optional)" type="number" min="1888" max="2100" />
+        </div>
+        <input id="movie-poster" placeholder="Poster URL (optional)" />
+        <div class="form-row">
+          <button type="submit" class="btn primary">Add Movie</button>
+          <button type="button" id="clear-storage" class="btn danger">Clear All Data</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="controls">
+      <div class="controls-row">
+        <input id="search" placeholder="Search movies..." />
+        <select id="sort">
+          <option value="newest">Sort: Newest</option>
+          <option value="rating-desc">Top Rated</option>
+          <option value="rating-asc">Lowest Rated</option>
+          <option value="title">Title (A→Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="movies-list" class="grid"></section>
+
+    <template id="movie-template">
+      <article class="movie card small">
+        <div class="movie-header">
+          <img class="poster" alt="poster" />
+          <div class="meta">
+            <h3 class="title"></h3>
+            <div class="sub muted"></div>
+            <div class="avg-rating" title="Average rating"></div>
+          </div>
+        </div>
+
+        <div class="movie-body">
+          <div class="review-form">
+            <textarea class="review-text" placeholder="Write a review..."></textarea>
+            <div class="review-controls">
+              <div class="stars" role="radiogroup" aria-label="Rating"></div>
+              <button class="btn primary add-review">Add Review</button>
+            </div>
+          </div>
+
+          <div class="reviews-list"></div>
+        </div>
+
+      </article>
+    </template>
+
+    <footer class="muted small">Local demo • Data saved to your browser (localStorage)</footer>
+  </main>
+
+  <script src="script2.js"></script>
+</body>
+</html>
